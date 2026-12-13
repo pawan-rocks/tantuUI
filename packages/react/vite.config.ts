@@ -1,25 +1,34 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import dts from "vite-plugin-dts";
 import { resolve } from "path";
+import { readdirSync } from "fs";
+
+const componentsDir = resolve(__dirname, "src/components");
+const componentNames = readdirSync(componentsDir, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && entry.name !== "__tests__")
+  .map((entry) => entry.name)
+  .sort();
+
+const libraryEntries = Object.fromEntries([
+  ["index", resolve(__dirname, "src/index.ts")],
+  ...componentNames.map((componentName) => [
+    componentName,
+    resolve(__dirname, `src/entries/${componentName}.ts`),
+  ]),
+]);
 
 export default defineConfig({
-  plugins: [
-    react(),
-    dts({
-      include: ["src"],
-      outDir: "dist",
-      rollupTypes: true,
-    }),
-  ],
+  plugins: [react()],
 
   build: {
     lib: {
-      entry:    resolve(__dirname, "src/index.ts"),
+      entry:    libraryEntries,
       name:     "TantuReact",
       formats:  ["es", "cjs"],
-      fileName: (format) => format === "es" ? "index.js" : "index.cjs",
+      fileName: (format, entryName) => `${entryName}.${format === "es" ? "js" : "cjs"}`,
     },
+
+    cssCodeSplit: false,
 
     rollupOptions: {
       external: ["react", "react-dom", "react/jsx-runtime"],

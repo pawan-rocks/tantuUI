@@ -1,6 +1,6 @@
 {
   "name": "@tantuui/react",
-  "version": "0.0.11",
+  "version": "0.0.12",
   "description": "React component library for TantuUI",
   "license": "MIT",
   "keywords": [
@@ -20,7 +20,13 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
-    "./css": "./dist/index.css"
+    "./css": "./dist/index.css",
+    "./css/*": "./dist/component-css/*.css",
+    "./*": {
+      "types": "./dist/entries/*.d.ts",
+      "import": "./dist/*.js",
+      "require": "./dist/*.cjs"
+    }
   },
   "files": [
     "dist",
@@ -35,8 +41,8 @@
     "directory": "packages/react"
   },
   "scripts": {
-    "build": "vite build",
-    "dev": "vite build --watch",
+    "build": "node scripts/generate-component-entries.mjs && vite build && tsc -p tsconfig.entries.json && vite build --config vite.component-css.config.ts",
+    "dev": "node scripts/generate-component-entries.mjs && vite build --watch",
     "clean": "rm -rf dist",
     "test": "vitest run",
     "test:watch": "vitest",

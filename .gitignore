@@ -16,3 +16,5 @@ infra/**/*.tfstate.backup
 *.sh
 .husky
 vscode-intellisense/dist
+packages/react/src/entries/
+packages/react/src/component-css/

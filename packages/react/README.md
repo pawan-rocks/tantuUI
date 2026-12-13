@@ -72,6 +72,28 @@ function App() {
 }
 ```
 
+## Tree-shakable component imports
+
+For smaller application bundles, import a component and its stylesheet through component subpaths:
+
+```tsx
+import { Stepper } from "@tantuui/react/Stepper";
+import "@tantuui/react/css/Stepper";
+```
+
+Component subpaths are available for every React component. The root import remains supported:
+
+```tsx
+import { Button, Stepper } from "@tantuui/react";
+import "@tantuui/react/css";
+```
+
+Use either the aggregate stylesheet or component CSS subpaths, not both. Token CSS is still required in the application root:
+
+```tsx
+import "@tantuui/tokens/css/base";
+```
+
 ## Components
 
 | Component | Description |
