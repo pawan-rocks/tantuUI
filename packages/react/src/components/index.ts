@@ -26,3 +26,5 @@ export * from "./Modal";
 export * from "./ListItem";
 export * from "./ListGroup";
 export * from "./Stepper";
+export * from "./Pagination";
+export * from "./Tabs";

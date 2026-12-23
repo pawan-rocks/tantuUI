@@ -34,5 +34,7 @@
 @import "./components/ListItem/ListItem.css";
 @import "./components/ListGroup/ListGroup.css";
 @import "./components/Stepper/Stepper.css";
+@import "./components/Pagination/Pagination.css";
+@import "./components/Tabs/Tabs.css";
 /* Dark-mode semantic roles and component state overrides must load last. */
 @import "./styles/dark-mode.css";

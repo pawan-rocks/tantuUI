@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.0.12
+
+### Added
+- **Pagination component** — bounded page ranges, ellipses, first/last controls, responsive behavior, controlled/uncontrolled state, intent/variant/size support, disabled and ghost states
+- **Tabs component** — horizontal and vertical orientations, rich tab labels with prefix/suffix icons, title, subtitle, description, badges, panels, keyboard navigation, controlled/uncontrolled state, responsive overflow, variants, intents, and ghost loading
+- Tree-shakable component JavaScript, CSS, and TypeScript subpath exports such as `@tantuui/react/Tabs` and `@tantuui/react/css/Tabs`
+
+### Changed
+- Component builds now emit independent ESM/CJS entrypoints, declaration files, and CSS bundles for each component
+- Added Storybook coverage and component tests for Pagination and Tabs
+
 ## 0.0.11
 
 ### Added
