@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.0.12
+## 0.0.13
 
 ### Added
 - **Pagination component** — bounded page ranges, ellipses, first/last controls, responsive behavior, controlled/uncontrolled state, intent/variant/size support, disabled and ghost states
