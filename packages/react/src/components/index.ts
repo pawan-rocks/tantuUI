@@ -28,3 +28,4 @@ export * from "./ListGroup";
 export * from "./Stepper";
 export * from "./Pagination";
 export * from "./Tabs";
+export * from "./Slider";

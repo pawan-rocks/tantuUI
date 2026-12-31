@@ -36,5 +36,6 @@
 @import "./components/Stepper/Stepper.css";
 @import "./components/Pagination/Pagination.css";
 @import "./components/Tabs/Tabs.css";
+@import "./components/Slider/Slider.css";
 /* Dark-mode semantic roles and component state overrides must load last. */
 @import "./styles/dark-mode.css";
